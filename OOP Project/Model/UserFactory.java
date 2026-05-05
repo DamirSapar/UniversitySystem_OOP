@@ -1,26 +1,16 @@
-
-import java.io.*;
-import java.util.*;
-
-/**
- * 
- */
 public class UserFactory {
 
-    /**
-     * Default constructor
-     */
-    public UserFactory() {
+    public UserFactory() {}
+
+    public User createUser(UserType type, String id, String password, String firstName, String lastName, String email) {
+        if (type == null) return null;
+
+        return switch (type) {
+            case STUDENT -> new Student(id, password, firstName, lastName, email); 
+            case TEACHER -> new Teacher(id, password, firstName, lastName, email);
+            case MANAGER -> new Manager(id, password, firstName, lastName, email);
+            case ADMIN   -> new Admin(id, password, firstName, lastName, email);
+            default -> throw new IllegalArgumentException("Unknown user type: " + type);
+        };
     }
-
-
-    /**
-     * @param type 
-     * @return
-     */
-    public User createUser(String type) {
-        // TODO implement here
-        return null;
-    }
-
 }

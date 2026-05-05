@@ -1,29 +1,20 @@
+public abstract class Employee extends User {
+    private double salary; 
 
-import java.io.*;
-import java.util.*;
-
-/**
- * 
- */
-public class Employee extends User {
-
-    /**
-     * Default constructor
-     */
     public Employee() {
+        super();
     }
 
-    /**
-     * 
-     */
-    public double salary;
+    public Employee(String id, String password, String firstName, String lastName, String email) {
+        super(id, password, firstName, lastName, email);
+    }
 
-    /**
-     * @param to 
-     * @param msg
-     */
     public void sendMessage(Employee to, String msg) {
-        // TODO implement here
+        String fullMsg = "From " + getUsername() + ": " + msg;
+        to.update(fullMsg); 
+        UniversityDatabase.getInstance().addLog("Message sent from " + getId() + " to " + to.getId());
     }
 
+    public double getSalary() { return salary; }
+    public void setSalary(double salary) { this.salary = salary; }
 }
