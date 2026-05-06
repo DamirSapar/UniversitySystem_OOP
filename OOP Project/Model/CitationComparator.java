@@ -3,24 +3,13 @@ import java.io.*;
 import java.util.*;
 
 /**
- * 
+ * Compares ResearchPapers by number of citations (descending).
  */
 public class CitationComparator implements Comparator {
-
-    /**
-     * Default constructor
-     */
-    public CitationComparator() {
-    }
-
-    /**
-     * @param o1 
-     * @param o2 
-     * @return
-     */
+    @Override
     public int compare(Object o1, Object o2) {
-        // TODO implement Comparator.compare() here
-        return 0;
+        ResearchPaper p1 = (ResearchPaper) o1;
+        ResearchPaper p2 = (ResearchPaper) o2;
+        return Integer.compare(p2.getCitations(), p1.getCitations()); // descending
     }
-
 }
