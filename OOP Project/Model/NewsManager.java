@@ -1,43 +1,46 @@
+package Model;
 
-import java.io.*;
+import java.io.Serializable;
 import java.util.*;
 
-/**
- * 
- */
-public class NewsManager {
+public class NewsManager implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private static NewsManager instance;
+    private List<User> observers = new ArrayList<>();
+    private List<News> newsList = new ArrayList<>();
 
-    /**
-     * Default constructor
-     */
-    public NewsManager() {
+    private NewsManager() {}
+
+    public static NewsManager getInstance() {
+        if (instance == null) {
+            instance = new NewsManager();
+        }
+        return instance;
     }
 
-    /**
-     * 
-     */
-    public void observers: List<User>;
-
-
-    /**
-     * 
-     */
-    public void notifyUsers() {
-        // TODO implement here
+    public void subscribe(User user) {
+        if (!observers.contains(user)) {
+            observers.add(user);
+        }
     }
 
-    /**
-     * @param u
-     */
-    public void subscribe(User u) {
-        // TODO implement here
+    public void unsubscribe(User user) {
+        observers.remove(user);
     }
 
-    /**
-     * @param u
-     */
-    public void unsubscribe(User u) {
-        // TODO implement here
+    public void addNews(News news) {
+        newsList.add(news);
+        notifyObservers(news);
+        UniversityDatabase.getInstance().addLog("News published: " + news.getTitle());
     }
 
+    private void notifyObservers(News news) {
+        for (User user : observers) {
+            user.update("New news: [" + news.getTopic() + "] " + news.getTitle());
+        }
+    }
+
+    public List<News> getNewsList() {
+        return newsList;
+    }
 }
