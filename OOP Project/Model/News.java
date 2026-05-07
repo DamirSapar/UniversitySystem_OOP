@@ -1,38 +1,26 @@
+import java.io.Serializable;
+import java.util.Date;
 
-import java.io.*;
-import java.util.*;
+public class News implements Serializable {
+    private String title;
+    private String content;
+    private Date date;
+    private NewsTopic topic;
 
-/**
- * 
- */
-public class News {
-
-    /**
-     * Default constructor
-     */
-    public News() {
+    public News(String title, String content, NewsTopic topic) {
+        this.title = title;
+        this.content = content;
+        this.topic = topic;
+        this.date = new Date();
     }
 
-    /**
-     * 
-     */
-    public String title;
+    public String getTitle() { return title; }
+    public String getContent() { return content; }
+    public NewsTopic getTopic() { return topic; }
+    public Date getDate() { return date; }
 
-    /**
-     * 
-     */
-    public String content;
-
-    /**
-     * 
-     */
-    public Date date;
-
-    /**
-     * 
-     */
-    public NewsTopic topic;
-
-
-
+    @Override
+    public String toString() {
+        return String.format("[%s] %s (%s)\n%s", topic, title, date, content);
+    }
 }
