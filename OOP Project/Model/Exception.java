@@ -1,16 +1,16 @@
 
+
+
 import java.io.*;
 import java.util.*;
 
-/**
- * 
- */
-public class Exception {
+public class Exception extends RuntimeException {
 
-    /**
-     * Default constructor
-     */
     public Exception() {
+        super();
     }
 
+    public Exception(String message) {
+        super(message);
+    }
 }
