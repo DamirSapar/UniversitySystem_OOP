@@ -1,16 +1,13 @@
-
 import java.io.*;
 import java.util.*;
 
-/**
- * 
- */
 public class LowHIndexException extends Exception {
 
-    /**
-     * Default constructor
-     */
     public LowHIndexException() {
+        super("Researcher's H-index is too low.");
     }
 
+    public LowHIndexException(String message) {
+        super(message);
+    }
 }
