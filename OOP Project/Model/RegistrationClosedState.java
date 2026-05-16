@@ -6,25 +6,19 @@ import java.util.*;
  * 
  */
 public class RegistrationClosedState implements CourseState {
+    private static final long serialVersionUID = 1L;
 
-    /**
-     * Default constructor
-     */
-    public RegistrationClosedState() {
+    @Override
+    public void addCourse(Course course) {
+        UniversityDatabase.getInstance().addCourse(course);
     }
 
-    /**
-     * 
-     */
-    public void addCourse() {
-        // TODO implement CourseState.addCourse() here
+    @Override
+    public boolean registerStudent(Course course, Student s) {
+        System.out.println("Registration is closed for this course.");
+        return false;
     }
 
-    /**
-     * @param s
-     */
-    public void registerStudent(Student s) {
-        // TODO implement CourseState.registerStudent() here
-    }
-
+    @Override
+    public String getStateName() { return "REGISTRATION_CLOSED"; }
 }

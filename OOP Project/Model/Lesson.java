@@ -5,38 +5,36 @@ import java.util.*;
 /**
  * 
  */
-public class Lesson {
+import java.io.Serializable;
+import java.util.Date;
 
-    /**
-     * Default constructor
-     */
-    public Lesson() {
+public class Lesson implements Serializable {
+    private static final long serialVersionUID = 1L;
+
+    private lessonType lessonType;
+    private String topic;
+    private Date startTime;
+    private Date endTime;
+    private String room;
+
+    public Lesson() {}
+
+    public Lesson(lessonType lessonType, String topic, Date startTime, Date endTime, String room) {
+        this.lessonType = lessonType;
+        this.topic = topic;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.room = room;
     }
 
-    /**
-     * 
-     */
-    public lessonType LessonType;
-
-    /**
-     * 
-     */
-    public String topic;
-
-    /**
-     * 
-     */
-    public Date startTime;
-
-    /**
-     * 
-     */
-    public Date endTime;
-
-    /**
-     * 
-     */
-    public String room;
-
-
+    public lessonType getLessonType() { return lessonType; }
+    public void setLessonType(lessonType lessonType) { this.lessonType = lessonType; }
+    public String getTopic() { return topic; }
+    public void setTopic(String topic) { this.topic = topic; }
+    public Date getStartTime() { return startTime; }
+    public void setStartTime(Date startTime) { this.startTime = startTime; }
+    public Date getEndTime() { return endTime; }
+    public void setEndTime(Date endTime) { this.endTime = endTime; }
+    public String getRoom() { return room; }
+    public void setRoom(String room) { this.room = room; }
 }

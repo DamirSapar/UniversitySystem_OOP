@@ -2,43 +2,80 @@ import java.io.*;
 import java.util.*;
 
 public class UniversityDatabase implements Serializable {
-    private static UniversityDatabase instance;
     private static final long serialVersionUID = 1L;
-    
+    private static UniversityDatabase instance;
+
     private List<User> users = new ArrayList<>();
     private List<Course> courses = new ArrayList<>();
     private List<String> logs = new ArrayList<>();
     private List<News> news = new ArrayList<>();
+    private List<ResearcherDecorator> researchers = new ArrayList<>();
+    private List<ResearchProject> researchProjects = new ArrayList<>();
 
     private UniversityDatabase() {}
 
     public static synchronized UniversityDatabase getInstance() {
-        if (instance == null) {
-            instance = new UniversityDatabase();
-        }
+        if (instance == null) instance = new UniversityDatabase();
         return instance;
     }
 
-    public void addLog(String action) {
-        String timestamp = new Date().toString();
-        logs.add("[" + timestamp + "] " + action);
+    public void addUser(User user) {
+        if (user != null && !users.contains(user)) users.add(user);
     }
 
-    public List<String> getLogs() {
-        return logs;
+    public void addCourse(Course course) {
+        if (course != null && !courses.contains(course)) courses.add(course);
+    }
+
+    public void addNews(News item) {
+        if (item != null && !news.contains(item)) news.add(item);
+    }
+
+    public void addResearcher(ResearcherDecorator researcher) {
+        if (researcher != null && !researchers.contains(researcher)) researchers.add(researcher);
+    }
+
+    public void addResearchProject(ResearchProject project) {
+        if (project != null && !researchProjects.contains(project)) researchProjects.add(project);
+    }
+
+    public void addLog(String action) {
+        logs.add("[" + new Date() + "] " + action);
     }
 
     public User getUserById(String id) {
-        return users.stream().filter(u -> u.getId().equals(id)).findFirst().orElse(null);
+        for (User u : users) {
+            if (Objects.equals(u.getId(), id)) return u;
+        }
+        return null;
     }
 
+    public Course getCourseByCode(String code) {
+        for (Course c : courses) {
+            if (Objects.equals(c.getCourseCode(), code)) return c;
+        }
+        return null;
+    }
+
+    public ResearcherDecorator getMostCitedResearcherOfYear(int year) {
+        ResearcherDecorator best = null;
+        int max = -1;
+        for (ResearcherDecorator r : researchers) {
+            int citations = r.getCitationsForYear(year);
+            if (citations > max) {
+                max = citations;
+                best = r;
+            }
+        }
+        return best;
+    }
 
     public void save() {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream("university_data.ser"))) {
             oos.writeObject(this);
-            addLog("System data saved successfully.");
+            System.out.println("Data saved.");
         } catch (IOException e) {
-            e.printStackTrace();
+            System.out.println("Save error: " + e.getMessage());
         }
     }
 
@@ -51,7 +88,11 @@ public class UniversityDatabase implements Serializable {
             instance = getInstance();
         }
     }
-    
+
     public List<User> getUsers() { return users; }
     public List<Course> getCourses() { return courses; }
+    public List<String> getLogs() { return logs; }
+    public List<News> getNews() { return news; }
+    public List<ResearcherDecorator> getResearchers() { return researchers; }
+    public List<ResearchProject> getResearchProjects() { return researchProjects; }
 }

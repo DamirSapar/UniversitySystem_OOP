@@ -5,23 +5,20 @@ import java.util.*;
 /**
  * 
  */
+import java.util.Date;
+
 public class DateComparator implements Comparator {
+    private static final long serialVersionUID = 1L;
 
-    /**
-     * Default constructor
-     */
-    public DateComparator() {
-    }
-
-    /**
-     * @param o1
-     * @param o2
-     * @return negative if o1 is earlier, 0 if equal, positive if o1 is later
-     */
+    @Override
     public int compare(Object o1, Object o2) {
         ResearchPaper p1 = (ResearchPaper) o1;
         ResearchPaper p2 = (ResearchPaper) o2;
-        return p2.getPublicationDate().compareTo(p1.getPublicationDate()); // newest first
+        Date d1 = p1.getPublicationDate();
+        Date d2 = p2.getPublicationDate();
+        if (d1 == null && d2 == null) return 0;
+        if (d1 == null) return 1;
+        if (d2 == null) return -1;
+        return d2.compareTo(d1);
     }
-
 }

@@ -5,8 +5,8 @@ import java.util.*;
 /**
  * 
  */
-public interface Comparator {
+import java.io.Serializable;
 
-    public int compare(Object o1, Object o2);
-
+public interface Comparator extends Serializable {
+    int compare(Object o1, Object o2);
 }

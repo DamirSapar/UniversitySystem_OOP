@@ -6,5 +6,5 @@ public enum TeacherTitle {
     TUTOR,
     LECTOR,
     PROFESSOR,
-    SENIOR LECTOR
+    SENIOR_LECTOR
 }

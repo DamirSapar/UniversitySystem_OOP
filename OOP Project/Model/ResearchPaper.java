@@ -1,10 +1,11 @@
-import java.util.*;
 import java.io.Serializable;
+import java.util.*;
 
 public class ResearchPaper implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     private String title;
-    private List<String> authors;
+    private List<String> authors = new ArrayList<>();
     private int citations;
     private String journal;
     private int pages;
@@ -12,14 +13,11 @@ public class ResearchPaper implements Serializable {
     private String doi;
     private File file;
 
-    public ResearchPaper() {
-        this.authors = new ArrayList<>();
-    }
+    public ResearchPaper() {}
 
-    public ResearchPaper(String title, List<String> authors, int citations,
-                         String journal, int pages, Date date, String doi) {
+    public ResearchPaper(String title, List<String> authors, int citations, String journal, int pages, Date date, String doi) {
         this.title = title;
-        this.authors = authors != null ? authors : new ArrayList<>();
+        this.authors = authors != null ? authors : new ArrayList<String>();
         this.citations = citations;
         this.journal = journal;
         this.pages = pages;
@@ -45,26 +43,21 @@ public class ResearchPaper implements Serializable {
     public void setDoi(String doi) { this.doi = doi; }
     public void setFile(File file) { this.file = file; }
 
-    public void addAuthor(String author) {
-        this.authors.add(author);
-    }
+    public void addAuthor(String author) { if (author != null) authors.add(author); }
 
     @Override
     public String toString() {
-        return String.format("ResearchPaper[Title: %s, Authors: %s, Citations: %d, Journal: %s, Pages: %d, DOI: %s]",
-                title, authors, citations, journal, pages, doi);
+        return String.format("ResearchPaper[title=%s, authors=%s, citations=%d, journal=%s, pages=%d, DOI=%s]", title, authors, citations, journal, pages, doi);
     }
 
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (!(o instanceof ResearchPaper)) return false;
         ResearchPaper that = (ResearchPaper) o;
-        return Objects.equals(doi, that.doi);
+        return Objects.equals(doi, that.doi) && Objects.equals(title, that.title);
     }
 
     @Override
-    public int hashCode() {
-        return Objects.hash(doi);
-    }
+    public int hashCode() { return Objects.hash(title, doi); }
 }
