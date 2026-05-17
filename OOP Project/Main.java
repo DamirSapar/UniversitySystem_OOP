@@ -2,6 +2,12 @@ import java.util.Scanner;
 import java.io.Console;
 import java.util.*;
 
+import users.*;
+import academic.*;
+import management.*;
+import research.*;
+import utils.*;
+
 public class Main {
     private static final Scanner sc = new Scanner(System.in);
     private static User currentUser;
@@ -31,6 +37,8 @@ public class Main {
         Admin admin = new Admin("admin", "admin123", "System", "Admin", "admin@university.kz");
         Student student = new Student("s1", "123", "Aruzhan", "Student", "s1@university.kz");
         Teacher teacher = new Teacher("t1", "123", "Dana", "Teacher", "t1@university.kz");
+        Teacher prof = new Teacher("t2", "124", "Banan", "Teacher", "t2@university.kz", TeacherTitle.PROFESSOR);
+        ResearcherDecorator teacher2 = new ResearcherDecorator(prof);
         Manager manager = new Manager("m1", "123", "Miras", "Manager", "m1@university.kz", ManagerType.OR);
 
         Course oop = new Course("CS101", "Object-Oriented Programming", 5);
@@ -41,6 +49,7 @@ public class Main {
         db.addUser(admin);
         db.addUser(student);
         db.addUser(teacher);
+        db.addUser(teacher2);
         db.addUser(manager);
         db.addCourse(oop);
         db.addCourse(dbs);
