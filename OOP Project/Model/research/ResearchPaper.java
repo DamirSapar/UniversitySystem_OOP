@@ -4,6 +4,12 @@ import java.util.*;
 
 import management.File;
 
+/**
+ * Stores metadata for a research publication following IEEE standards.
+ * Includes fields for DOI, citation count, publication date, and journal details.
+ * Used for h-index calculations and researcher rankings.
+ */
+
 public class ResearchPaper implements Serializable {
     private static final long serialVersionUID = 1L;
 

@@ -2,6 +2,12 @@ package management;
 import java.io.*;
 import java.util.*;
 
+/**
+ * Core database class that manages all system data including users, courses, and logs.
+ * Implements the Singleton pattern to ensure only one instance of the database exists.
+ * Provides data persistence through Java Serialization.
+ */
+
 import academic.Course;
 import research.ResearchProject;
 import research.ResearcherDecorator;
@@ -20,6 +26,10 @@ public class UniversityDatabase implements Serializable {
 
     private UniversityDatabase() {}
 
+    /**
+     * Provides global access to the single instance of the UniversityDatabase.
+     * @return The unique instance of UniversityDatabase.
+     */
     public static synchronized UniversityDatabase getInstance() {
         if (instance == null) instance = new UniversityDatabase();
         return instance;

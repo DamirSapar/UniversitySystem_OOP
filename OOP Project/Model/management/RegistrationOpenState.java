@@ -7,7 +7,8 @@ import academic.Course;
 import users.Student;
 
 /**
- * 
+ * Part of the State pattern implementation.
+ * Allows students to register for courses while the registration period is active.
  */
 public class RegistrationOpenState implements CourseState {
     private static final long serialVersionUID = 1L;

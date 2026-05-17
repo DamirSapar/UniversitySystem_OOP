@@ -4,7 +4,10 @@ import java.io.*;
 import java.util.*;
 
 /**
- * 
+ * Represents the academic performance of a student in a course.
+ * Stores points for the first attestation, second attestation, and final exam.
+ * Provides methods to calculate total score, alphabetical grade, and GPA.
+ * * According to project requirements: Mark consists of 1st, 2nd attestation, and final.
  */
 import java.io.Serializable;
 import java.util.Locale;

@@ -11,7 +11,10 @@ import users.Student;
 import users.Teacher;
 
 /**
- * 
+ * Represents an academic course within the university.
+ * Manages registration logic with a strict 21-credit limit per student.
+ * Supports multiple instructors per course as per project requirements.
+ * Integrates with the State pattern to handle open/closed registration periods.
  */
 public class Course implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -34,7 +37,11 @@ public class Course implements Serializable {
         this.credits = credits;
         this.currentState = new RegistrationOpenState();
     }
-
+    /**
+     * Registers a student for the course based on the current registration state.
+     * @param s The student to register.
+     * @return true if registration is successful, false otherwise.
+     */
     public boolean register(Student s) {
         return currentState.registerStudent(this, s);
     }

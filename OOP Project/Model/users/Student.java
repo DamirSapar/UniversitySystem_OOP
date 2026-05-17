@@ -12,7 +12,9 @@ import utils.Console;
 import utils.LowHIndexException;
 
 /**
- * 
+ * Represents a university student with specific academic attributes.
+ * Handles degree levels (Bachelor, Master, PhD) and tracking of failed credits.
+ * For 4th-year students, it manages the association with a Research Supervisor.
  */
 public class Student extends User {
     private static final long serialVersionUID = 1L;

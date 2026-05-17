@@ -7,7 +7,9 @@ import academic.Course;
 import users.Student;
 
 /**
- * 
+ * Concrete implementation of the CourseState.
+ * Represents the phase where the course has already begun.
+ * Prevents new student registrations to maintain academic consistency.
  */
 public class CourseStartedState implements CourseState {
     private static final long serialVersionUID = 1L;

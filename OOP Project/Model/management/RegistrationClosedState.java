@@ -7,7 +7,8 @@ import academic.Course;
 import users.Student;
 
 /**
- * 
+ * Part of the State pattern implementation.
+ * Prevents further student registration once the registration period has ended.
  */
 public class RegistrationClosedState implements CourseState {
     private static final long serialVersionUID = 1L;

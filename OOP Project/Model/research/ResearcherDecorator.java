@@ -5,6 +5,13 @@ import java.util.*;
 import users.User;
 import utils.Comparator;
 
+/**
+ * Implements the Decorator pattern to dynamically add research capabilities to Users.
+ * This class allows Students and Teachers to manage research papers and projects.
+ * Includes logic for calculating the h-index based on publication citations.
+ * @see <a href="https://en.wikipedia.org/wiki/H-index">H-index Definition</a>
+ */
+
 public class ResearcherDecorator extends UserDecorator {
     private static final long serialVersionUID = 1L;
 

@@ -4,7 +4,8 @@ import java.io.*;
 import java.util.*;
 
 /**
- * 
+ * Represents a digital document within the system, such as a Course Syllabus.
+ * Stores file metadata including name, content summary, and the timestamp of upload.
  */
 import java.io.Serializable;
 import java.util.Date;

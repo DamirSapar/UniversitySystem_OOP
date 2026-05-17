@@ -10,6 +10,12 @@ import utils.ManagerType;
 import utils.TeacherTitle;
 import utils.UserType;
 
+/**
+ * Implements the Factory Method pattern to centralize User creation.
+ * Handles the instantiation of various user types: Student, Teacher, Manager, and Admin.
+ * Automatically wraps specific users (like Professors) into ResearcherDecorators.
+ */
+
 public class UserFactory implements Serializable {
     private static final long serialVersionUID = 1L;
     

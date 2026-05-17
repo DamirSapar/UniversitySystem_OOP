@@ -4,7 +4,9 @@ import java.io.*;
 import java.util.*;
 
 /**
- * 
+ * Represents a scheduled academic session such as a lecture or practice.
+ * Stores information about the lesson type, topic, timing, and location.
+ * Helps in managing the course schedule for both students and teachers.
  */
 import java.io.Serializable;
 import java.util.Date;

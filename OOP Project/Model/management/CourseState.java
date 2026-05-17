@@ -7,7 +7,9 @@ import academic.Course;
 import users.Student;
 
 /**
- * 
+ * Interface representing the State pattern for Course registration and lifecycle.
+ * Defines the behavior for adding courses and registering students based on 
+ * the current phase (e.g., Open, Closed, or Started).
  */
 import java.io.Serializable;
 
