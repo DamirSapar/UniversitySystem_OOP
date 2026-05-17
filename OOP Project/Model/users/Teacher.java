@@ -86,6 +86,7 @@ public class Teacher extends Employee {
             System.out.println("2. View students in course");
             System.out.println("3. Put mark");
             System.out.println("4. View notifications");
+            System.out.println("6. View research papers");
             
             boolean isAlwaysResearcher = (this.getTitle() == TeacherTitle.PROFESSOR);
             System.out.println("R. Research Menu");
@@ -132,6 +133,34 @@ public class Teacher extends Employee {
             else if (choice.equals("5")) {
                 UniversityDatabase.getInstance().save();
                 break;
+            }
+            } else if (choice.equals("6")) {
+                if (!(this instanceof ResearcherDecorator)) {
+                    System.out.println("You are not registered as a researcher.");
+                    continue;
+                }
+                ResearcherDecorator researcher = (ResearcherDecorator) this;
+                if (researcher.papers.isEmpty()) {
+                    System.out.println("No papers found.");
+                    continue;
+                }
+                System.out.println("Sort by:");
+                System.out.println("1. Citations (descending)");
+                System.out.println("2. Date (descending)");
+                System.out.println("3. Length/Pages (descending)");
+                System.out.print("Choice: ");
+                String sortChoice = sc.nextLine();
+            
+                if (sortChoice.equals("1")) {
+                    researcher.printPapers(new CitationComparator());
+                } else if (sortChoice.equals("2")) {
+                    researcher.printPapers(new DateComparator());
+                } else if (sortChoice.equals("3")) {
+                    researcher.printPapers(new LengthComparator());
+                } else {
+                    System.out.println("Invalid choice.");
+                }
+            
             }
         }
     }
