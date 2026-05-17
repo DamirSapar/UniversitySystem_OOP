@@ -2,10 +2,14 @@ import java.io.Serializable;
 import java.util.Date;
 
 public class News implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String title;
     private String content;
     private Date date;
     private NewsTopic topic;
+
+    public News() { this.date = new Date(); }
 
     public News(String title, String content, NewsTopic topic) {
         this.title = title;

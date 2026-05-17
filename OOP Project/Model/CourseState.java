@@ -5,17 +5,10 @@ import java.util.*;
 /**
  * 
  */
-public interface CourseState {
+import java.io.Serializable;
 
-
-    /**
-     * 
-     */
-    public void addCourse();
-
-    /**
-     * @param s
-     */
-    public void registerStudent(Student s);
-
+public interface CourseState extends Serializable {
+    void addCourse(Course course);
+    boolean registerStudent(Course course, Student s);
+    String getStateName();
 }

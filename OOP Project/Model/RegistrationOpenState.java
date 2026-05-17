@@ -6,25 +6,30 @@ import java.util.*;
  * 
  */
 public class RegistrationOpenState implements CourseState {
+    private static final long serialVersionUID = 1L;
 
-    /**
-     * Default constructor
-     */
-    public RegistrationOpenState() {
+    @Override
+    public void addCourse(Course course) {
+        UniversityDatabase.getInstance().addCourse(course);
     }
 
-    /**
-     * 
-     */
-    public void addCourse() {
-        // TODO implement CourseState.addCourse() here
+    @Override
+    public boolean registerStudent(Course course, Student s) {
+        if (course == null || s == null) return false;
+        if (course.getStudents().contains(s)) {
+            System.out.println("Student is already registered for this course.");
+            return false;
+        }
+        if (s.getCredits() + course.getCredits() > 21) {
+            System.out.println("Registration denied: credit limit is 21.");
+            return false;
+        }
+        course.getStudents().add(s);
+        s.addCredits(course.getCredits());
+        System.out.println("Registration successful: " + s.getId() + " -> " + course.getCourseCode());
+        return true;
     }
 
-    /**
-     * @param s
-     */
-    public void registerStudent(Student s) {
-        // TODO implement CourseState.registerStudent() here
-    }
-
+    @Override
+    public String getStateName() { return "REGISTRATION_OPEN"; }
 }
