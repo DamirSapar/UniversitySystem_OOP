@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"academic"},{"l":"All Packages","u":"allpackages-index.html","k":"18"},{"l":"management"},{"l":"research"},{"l":"users"},{"l":"utils"}];updateSearchResults();
